@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XYZ Direct • Chat Interno</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Tela de Entrada -->
+  <div id="login-screen">
+    <div class="insta-logo">XYZ Direct</div>
+    <p>Escolha sua foto e entre no chat</p>
+
+    <!-- Seletor de Foto de Perfil estilo Story -->
+    <label for="input-foto" class="avatar-picker" title="Clique para escolher uma foto">
+      <div class="story-ring picker-ring">
+        <div class="story-avatar picker-avatar" id="preview-foto">
+          <span>📷</span>
+        </div>
+      </div>
+      <small>Adicionar foto de perfil</small>
+    </label>
+
+    <input type="file" id="input-foto" accept="image/*" hidden />
+
+    <input
+      type="text"
+      id="input-nome"
+      placeholder="Seu nome ou @usuario"
+      maxlength="25"
+      autocomplete="off"
+    />
+
+    <button id="btn-entrar">Entrar no Direct</button>
+
+    <div id="erro-login">
+      Por favor, digite seu nome antes de entrar.
+    </div>
+  </div>
+
+
+  <!-- Interface Principal -->
+  <div id="app-container">
+
+    <!-- Barra Lateral -->
+    <aside class="sidebar">
+
+      <div class="sidebar-header">
+
+        <div class="user-profile-box">
+
+          <div class="story-ring header-ring">
+            <div class="story-avatar" id="perfil-avatar">?</div>
+          </div>
+
+          <h2 id="perfil-nome">@usuario</h2>
+
+        </div>
+
+        <span class="badge-xyz">XYZ</span>
+
+      </div>
+
+
+      <div class="sidebar-scroll">
+
+        <!-- Chat Geral Único -->
+        <div class="channels-title">CHAT GERAL</div>
+
+        <ul class="channel-list" id="lista-salas">
+
+          <li class="channel-item active" data-tipo="canal" data-alvo="Geral">
+
+            <div class="story-ring">
+              <div class="story-avatar">#</div>
+            </div>
+
+            <div class="channel-info">
+              <h4>Geral</h4>
+              <span>Todos da empresa</span>
+            </div>
+
+          </li>
+
+        </ul>
+
+
+        <!-- Mensagens Privadas -->
+        <div class="channels-title">MENSAGENS PRIVADAS</div>
+
+        <ul class="channel-list" id="lista-usuarios">
+          <li class="empty-users">
+            Aguardando colegas entrarem...
+          </li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+    <!-- Janela de Mensagens -->
+    <main class="chat-area">
+
+      <header class="chat-header">
+
+        <div class="chat-header-info">
+
+          <div class="story-ring header-ring">
+            <div class="story-avatar" id="header-avatar">#</div>
+          </div>
+
+          <div>
+            <h3 id="titulo-conversa">#Geral</h3>
+
+            <span id="subtitulo-conversa">
+              <span class="status-dot"></span>
+              Todos da equipe
+            </span>
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- Mensagens -->
+      <ul id="mensagens"></ul>
+
+
+      <!-- Área de envio -->
+      <div class="chat-input-area">
+
+        <form id="form-chat">
+
+          <!-- Enviar imagem -->
+          <label for="input-imagem" class="btn-midia" title="Enviar imagem">
+            📷
+          </label>
+
+          <input
+            type="file"
+            id="input-imagem"
+            accept="image/*"
+            hidden
+          />
+
+
+          <!-- Abrir GIFs -->
+          <button
+            type="button"
+            id="btn-gif"
+            class="btn-midia"
+            title="Enviar GIF"
+          >
+            GIF
+          </button>
+
+
+          <!-- Abrir figurinhas -->
+          <button
+            type="button"
+            id="btn-figurinha"
+            class="btn-midia"
+            title="Enviar figurinha"
+          >
+            😊
+          </button>
+
+
+          <!-- Gravar áudio -->
+          <button
+            type="button"
+            id="btn-audio"
+            class="btn-midia"
+            title="Gravar áudio"
+          >
+            🎤
+          </button>
+
+
+          <!-- Mensagem de texto -->
+          <input
+            type="text"
+            id="mensagem"
+            placeholder="Mensagem..."
+            autocomplete="off"
+          />
+
+
+          <!-- Enviar mensagem -->
+          <button type="submit" id="btn-enviar">
+            Enviar
+          </button>
+
+        </form>
+
+
+        <!-- Painel de GIF -->
+        <div id="painel-gif" style="display: none;">
+
+          <input
+            type="text"
+            id="input-gif"
+            placeholder="Cole o endereço do GIF..."
+          />
+
+          <button type="button" id="btn-enviar-gif">
+            Enviar GIF
+          </button>
+
+        </div>
+
+
+        <!-- Painel de figurinhas -->
+        <div id="painel-figurinhas" style="display: none;">
+
+          <button type="button" class="figurinha" data-figurinha="❤️">❤️</button>
+          <button type="button" class="figurinha" data-figurinha="😂">😂</button>
+          <button type="button" class="figurinha" data-figurinha="😍">😍</button>
+          <button type="button" class="figurinha" data-figurinha="🥳">🥳</button>
+          <button type="button" class="figurinha" data-figurinha="👏">👏</button>
+          <button type="button" class="figurinha" data-figurinha="🔥">🔥</button>
+
+        </div>
+
+
+        <!-- Controles de gravação -->
+        <div id="gravacao-status" style="display: none;">
+
+          <span id="texto-gravacao">
+            Gravando áudio...
+          </span>
+
+          <button type="button" id="btn-parar-audio">
+            Parar gravação
+          </button>
+
+          <button type="button" id="btn-cancelar-audio">
+            Cancelar
+          </button>
+
+        </div>
+
+
+        <!-- Prévia do áudio gravado -->
+        <div id="audio-preview-container" style="display: none;">
+
+          <audio id="audio-preview" controls></audio>
+
+          <button type="button" id="btn-enviar-audio">
+            Enviar áudio
+          </button>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- Socket.IO -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <!-- JavaScript do chat -->
+  <script src="client.js"></script>
+
+</body>
+</html>
